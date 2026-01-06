@@ -11,7 +11,7 @@ This assignment is designed to assess the applicant's capabilities in **Time-ser
 
 **Constraints:**
 * This assignment must be completed independently.
-* You have **7 days** (or 2 weeks, depending on your policy) to submit your solution.
+* You have **31 days** (or 3 weeks, depending on your policy) to submit your solution.
 
 ## Data Description
 ***
