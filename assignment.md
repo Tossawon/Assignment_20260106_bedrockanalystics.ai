@@ -89,6 +89,6 @@ We look for:
 
 ## Contact
 ***
-**[Your Name/HR Name]**
-tossawonn@bedrockanalytics.ai
-https://www.bedrockanalytics.ai/th
+**tossawonn@bedrockanalytics.ai**
+
+
