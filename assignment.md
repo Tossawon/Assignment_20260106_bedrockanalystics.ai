@@ -15,15 +15,17 @@ This assignment is designed to assess the applicant's capabilities in **Time-ser
 
 ## Data Description
 ***
-You are provided with a dataset: `station_data.csv`.
-This dataset represents hourly telemetry records from a critical river basin station.
+You are provided with a dataset at Yala munipality: `waterlevel_yala_20260106862636054628811.csv`, `weather_yala_20260106862636054629033.csv`,`discharge_yala_20260106862636054628811.csv`.
+This dataset represents telemetry records from a critical canal at POINT (101.296755 6.53586).
+(The datasets are seperated due to various devices)
 
 **Columns:**
-* `timestamp`: Date and Time (Hourly).
-* `water_level` (meters): River stage relative to Mean Sea Level (MSL).
-* `discharge` (cms or m³/s): Water flow rate measured at the station.
+* `timestamp`: Date and Time (5 minutes).
+* `water_level` (meters): Measured around Yala's canal.
+* `discharge/instantaneous_flow` (cms or m³/s): Water flow rate measured at the station.
 * `humidity` (%): Relative Humidity obtained from a co-located weather sensor.
 * `temperature` (°C): Ambient air temperature.
+* `Rainfall` (mm): . Measured around Yala's canal.
 
 *Note: As with real-world sensor data, expect some missing values, outliers, or noise.*
 
@@ -34,11 +36,12 @@ This dataset represents hourly telemetry records from a critical river basin sta
 Before feeding data into any model, understanding the physical nature of the data is crucial.
 
 1.  **Quality Control (QC):**
-    * Perform data cleaning. How do you handle missing values or sensor glitches?
+    * Perform data cleaning. How do you handle missing values and outliners?
     * Please provide a rationale for your imputation or removal strategy specific to hydrological time-series.
 2.  **Feature Analysis:**
     * Visualize the **Stage-Discharge Relationship (Rating Curve)**. Does the relationship hold true throughout the dataset? Identify any hysteresis or anomalies.
     * Analyze the correlation between meteorological variables (`humidity`, `temperature`) and the water level.
+    * You can purpose any other techniques. 
 
 ### Task 2: Flood Nowcasting Model
 Develop a Machine Learning or Deep Learning model to forecast the **Water Level** for the next **6 hours** (Lead time = $t+6$).
@@ -54,8 +57,8 @@ Develop a Machine Learning or Deep Learning model to forecast the **Water Level*
     * **Critical Event Analysis:** Assume a Flood Warning Level at **X meters** (define a threshold based on your EDA). How well does your model predict the *onset* of a flood event in the test set?
 
 ### Task 3: Concept Proposal (Bonus)
-The provided dataset lacks rainfall data, which is a primary driver for floods.
-* **Question:** If you were to integrate Satellite Rainfall Data (e.g., GPM, GSMaP) into this pipeline to improve accuracy, how would you process it? (e.g., spatial aggregation, temporal downscaling).
+The provided dataset lacks other precipitation dataset such as GPM & TMD, which is a primary driver for floods.
+* **Question:** If you were to integrate Satellite Rainfall Data (e.g., GPM, GSMaP, TMD) into this pipeline to improve accuracy, how would you process it? (e.g., spatial aggregation, temporal downscaling).
 * *Output:* A brief paragraph or a diagram in your presentation.
 
 ## Submission Guidelines
@@ -80,7 +83,7 @@ We look for:
 * **Hydrological "Common Sense":** Understanding that water levels don't jump randomly; physical consistency matters.
 * **Code Quality:** Modular, readable, and reproducible code.
 * **Metric Selection:** Understanding why NSE might be preferred over $R^2$ in this context.
-* **Problem Solving:** How you handle the lack of rainfall data using the available proxies (Humidity/Temp).
+* **Problem Solving/analytic skills:** How you handle the lack of rainfall data using the available proxies (Humidity/Temp).
 
 ---
 
